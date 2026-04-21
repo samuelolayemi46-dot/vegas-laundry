@@ -1,0 +1,1309 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegas Cleaners – Premium Dry Cleaning & Care</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+    :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #9A7A30;
+    --black: #0A0A0A;
+    --charcoal: #1A1A1A;
+    --dark: #111111;
+    --mid: #222222;
+    --cream: #FAF7F0;
+    --white: #FFFFFF;
+    --accent-red: #8B1A1A;
+    --accent-blue: #1A3A5C;
+    --text-muted: #888888;
+    --border: rgba(201,168,76,0.2);
+    --shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--cream);overflow-x:hidden;}
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar{width:6px;}
+    ::-webkit-scrollbar-track{background:var(--dark);}
+    ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:80px;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s;}
+    nav.scrolled{height:65px;background:rgba(10,10,10,0.99);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);letter-spacing:4px;cursor:pointer;}
+    .nav-logo span{color:var(--white);}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{color:var(--cream);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;position:relative;transition:.3s;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:.3s;}
+    .nav-links a:hover{color:var(--gold);}
+    .nav-links a:hover::after{width:100%;}
+    .nav-cta{background:var(--gold);color:var(--black);padding:.6rem 1.4rem;border-radius:2px;font-weight:600;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:.3s;}
+    .nav-cta:hover{background:var(--gold-light);transform:translateY(-1px);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+    .hamburger span{width:24px;height:2px;background:var(--gold);transition:.3s;display:block;}
+    .mobile-menu{display:none;position:fixed;top:80px;left:0;right:0;background:rgba(10,10,10,0.98);padding:2rem 5%;flex-direction:column;gap:1.5rem;z-index:999;border-bottom:1px solid var(--border);}
+    .mobile-menu a{color:var(--cream);text-decoration:none;font-size:1.1rem;padding:.5rem 0;border-bottom:1px solid var(--border);}
+    .mobile-menu.open{display:flex;}
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--black);}
+    .hero-bg{position:absolute;inset:0;background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,26,26,0.06) 0%, transparent 50%),
+    linear-gradient(135deg, #0A0A0A 0%, #111111 50%, #0d0d0d 100%);
+    }
+    .hero-pattern{position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(0deg,transparent,transparent 49px,var(--gold) 49px,var(--gold) 50px),repeating-linear-gradient(90deg,transparent,transparent 49px,var(--gold) 49px,var(--gold) 50px);}
+    .hero-content{position:relative;z-index:2;padding:0 5%;max-width:700px;padding-top:80px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,0.1);border:1px solid var(--border);padding:.4rem 1rem;border-radius:100px;font-size:.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;animation:fadeUp .8s ease both;}
+    .hero-badge i{font-size:.7rem;}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,6.5rem);font-weight:900;line-height:1;margin-bottom:1.5rem;animation:fadeUp .8s .1s ease both;}
+    .hero h1 em{display:block;font-style:italic;color:var(--gold);}
+    .hero p{font-size:1.1rem;color:var(--text-muted);line-height:1.8;max-width:500px;margin-bottom:2.5rem;animation:fadeUp .8s .2s ease both;}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s .3s ease both;}
+    .btn-primary{background:var(--gold);color:var(--black);padding:.9rem 2rem;font-weight:700;font-size:.9rem;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;transition:.3s;border-radius:2px;}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,168,76,0.3);}
+    .btn-outline{background:transparent;color:var(--cream);padding:.9rem 2rem;font-weight:600;font-size:.9rem;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:.3s;border-radius:2px;}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+    .hero-right{position:absolute;right:0;top:0;bottom:0;width:45%;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+    .hero-image-stack{position:relative;width:100%;height:100%;}
+    .hero-img-main{width:100%;height:100%;object-fit:cover;filter:grayscale(20%) contrast(1.1);}
+    .hero-img-overlay{position:absolute;inset:0;background:linear-gradient(90deg,var(--black) 0%,rgba(10,10,10,0.4) 40%,transparent 70%);}
+    .hero-stats{position:absolute;bottom:8%;left:5%;display:flex;gap:3rem;animation:fadeUp .8s .5s ease both;z-index:2;}
+    .stat{text-align:center;}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);display:block;}
+    .stat-label{font-size:.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
+
+    /* TICKER */
+    .ticker{background:var(--gold);padding:.7rem 0;overflow:hidden;}
+    .ticker-inner{display:flex;gap:3rem;white-space:nowrap;animation:ticker 20s linear infinite;}
+    .ticker-item{display:flex;align-items:center;gap:.7rem;font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--black);}
+    .ticker-item i{font-size:.7rem;}
+
+    /* SERVICES */
+    .services{padding:8rem 5%;background:var(--dark);}
+    .section-tag{font-size:.78rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;}
+    .section-tag::before{content:'';width:40px;height:1px;background:var(--gold);}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;}
+    .section-title em{font-style:italic;color:var(--gold);}
+    .section-sub{color:var(--text-muted);font-size:1rem;line-height:1.8;max-width:500px;}
+    .services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;flex-wrap:wrap;gap:2rem;}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+    .service-card{background:var(--mid);border:1px solid var(--border);padding:2.5rem;position:relative;overflow:hidden;cursor:pointer;transition:all .4s;group:true;}
+    .service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:.4s;}
+    .service-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+    .service-card:hover::before{transform:scaleX(1);}
+    .service-icon{width:60px;height:60px;background:rgba(201,168,76,0.1);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--gold);margin-bottom:1.5rem;transition:.3s;}
+    .service-card:hover .service-icon{background:var(--gold);color:var(--black);}
+    .service-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.8rem;font-weight:700;}
+    .service-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+    .service-price{font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:1px;}
+    .service-arr{position:absolute;bottom:2rem;right:2rem;width:40px;height:40px;background:var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.8rem;transition:.3s;}
+    .service-card:hover .service-arr{background:var(--gold);color:var(--black);}
+
+    /* HOW IT WORKS */
+    .how{padding:8rem 5%;background:var(--black);position:relative;}
+    .how::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+    .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .how-steps{display:flex;flex-direction:column;gap:2.5rem;margin-top:3rem;}
+    .step{display:flex;gap:1.5rem;align-items:flex-start;position:relative;}
+    .step::after{content:'';position:absolute;left:22px;top:50px;bottom:-2.5rem;width:1px;background:var(--border);}
+    .step:last-child::after{display:none;}
+    .step-num{width:45px;height:45px;background:var(--gold);color:var(--black);font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Playfair Display',serif;}
+    .step-text h4{font-weight:700;margin-bottom:.4rem;font-size:1rem;}
+    .step-text p{color:var(--text-muted);font-size:.9rem;line-height:1.7;}
+    .how-visual{position:relative;}
+    .how-img{width:100%;height:500px;object-fit:cover;filter:grayscale(20%);}
+    .how-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--black);padding:1.5rem;text-align:center;width:140px;box-shadow:var(--shadow);}
+    .how-badge .num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;display:block;line-height:1;}
+    .how-badge .lbl{font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+
+    /* BOOKING */
+    .booking{padding:8rem 5%;background:var(--charcoal);}
+    .booking-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+    .booking-info h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:1rem;}
+    .booking-info p{color:var(--text-muted);line-height:1.8;margin-bottom:2rem;}
+    .booking-features{display:flex;flex-direction:column;gap:1rem;}
+    .bf{display:flex;align-items:center;gap:1rem;font-size:.9rem;}
+    .bf i{color:var(--gold);width:16px;}
+    .booking-form{background:var(--dark);border:1px solid var(--border);padding:2.5rem;}
+    .form-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:.3rem;}
+    .form-sub{font-size:.85rem;color:var(--text-muted);margin-bottom:2rem;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-group{display:flex;flex-direction:column;gap:.5rem;}
+    .form-group.full{grid-column:1/-1;}
+    .form-group label{font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--gold);}
+    .form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--cream);padding:.85rem 1rem;font-size:.9rem;font-family:'DM Sans',sans-serif;transition:.3s;border-radius:2px;outline:none;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);background:rgba(201,168,76,0.05);}
+    .form-group select option{background:var(--dark);}
+    .form-group textarea{resize:vertical;min-height:100px;}
+    .form-submit{width:100%;margin-top:1rem;padding:1rem;background:var(--gold);color:var(--black);font-weight:700;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:.3s;border-radius:2px;}
+    .form-submit:hover{background:var(--gold-light);transform:translateY(-1px);}
+    .success-msg{display:none;background:rgba(201,168,76,0.1);border:1px solid var(--gold);padding:1.2rem;text-align:center;color:var(--gold);font-weight:600;font-size:.9rem;margin-top:1rem;border-radius:2px;}
+
+    /* GALLERY */
+    .gallery{padding:8rem 5%;background:var(--black);}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:1rem;margin-top:3rem;}
+    .g-item{overflow:hidden;position:relative;cursor:pointer;}
+    .g-item:nth-child(1){grid-row:span 2;}
+    .g-item:nth-child(4){grid-column:span 2;}
+    .g-item img{width:100%;height:100%;object-fit:cover;min-height:200px;transition:.5s;filter:grayscale(30%);}
+    .g-item:hover img{transform:scale(1.05);filter:grayscale(0%);}
+    .g-overlay{position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,0.7));opacity:0;transition:.3s;display:flex;align-items:flex-end;padding:1.5rem;}
+    .g-item:hover .g-overlay{opacity:1;}
+    .g-overlay span{color:var(--gold);font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+
+    /* TESTIMONIALS */
+    .testimonials{padding:8rem 5%;background:var(--dark);}
+    .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;}
+    .test-card{background:var(--mid);border:1px solid var(--border);padding:2rem;position:relative;}
+    .test-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:4rem;color:var(--gold);opacity:.3;position:absolute;top:1rem;right:1.5rem;line-height:1;}
+    .test-stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem;letter-spacing:2px;}
+    .test-text{color:var(--text-muted);font-size:.95rem;line-height:1.8;margin-bottom:1.5rem;}
+    .test-author{display:flex;align-items:center;gap:.8rem;}
+    .test-avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:var(--black);}
+    .test-name{font-weight:700;font-size:.9rem;}
+    .test-role{font-size:.78rem;color:var(--text-muted);}
+
+    /* PRICING */
+    .pricing{padding:8rem 5%;background:var(--black);}
+    .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-top:3rem;}
+    .price-card{background:var(--dark);border:1px solid var(--border);padding:2.5rem;text-align:center;transition:.3s;position:relative;overflow:hidden;}
+    .price-card.featured{background:var(--gold);border-color:var(--gold);color:var(--black);}
+    .price-card.featured .price-sub,.price-card.featured .price-feature{color:rgba(0,0,0,0.7);}
+    .price-badge{position:absolute;top:1rem;right:1rem;background:var(--black);color:var(--gold);font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.3rem .7rem;border-radius:100px;}
+    .price-card:hover:not(.featured){transform:translateY(-5px);border-color:var(--gold);}
+    .price-icon{font-size:2rem;color:var(--gold);margin-bottom:1rem;}
+    .price-card.featured .price-icon{color:var(--black);}
+    .price-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:.5rem;}
+    .price-amount{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;margin:1rem 0;color:var(--gold);}
+    .price-card.featured .price-amount{color:var(--black);}
+    .price-amount sup{font-size:1.2rem;vertical-align:top;margin-top:.8rem;display:inline-block;}
+    .price-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:1.5rem;}
+    .price-features{list-style:none;text-align:left;margin-bottom:2rem;display:flex;flex-direction:column;gap:.7rem;}
+    .price-feature{font-size:.85rem;display:flex;align-items:center;gap:.6rem;}
+    .price-feature i{color:var(--gold);font-size:.75rem;}
+    .price-card.featured .price-feature i{color:var(--black);}
+    .price-btn{width:100%;padding:.85rem;background:var(--gold);color:var(--black);font-weight:700;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;transition:.3s;border-radius:2px;}
+    .price-card.featured .price-btn{background:var(--black);color:var(--gold);}
+    .price-btn:hover{opacity:.9;transform:translateY(-1px);}
+
+    /* CONTACT / INFO */
+    .contact{padding:8rem 5%;background:var(--charcoal);}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+    .contact-info h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:1rem;}
+    .contact-info p{color:var(--text-muted);line-height:1.8;margin-bottom:2.5rem;}
+    .info-blocks{display:flex;flex-direction:column;gap:1.5rem;}
+    .info-block{display:flex;gap:1.2rem;align-items:flex-start;}
+    .info-icon{width:45px;height:45px;background:rgba(201,168,76,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;flex-shrink:0;}
+    .info-block h4{font-weight:700;font-size:.9rem;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:1px;}
+    .info-block p{color:var(--text-muted);font-size:.9rem;line-height:1.6;}
+    .contact-map{width:100%;height:350px;background:var(--dark);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .map-placeholder{text-align:center;color:var(--text-muted);}
+    .map-placeholder i{font-size:3rem;color:var(--gold);margin-bottom:1rem;display:block;}
+    .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1.5rem;}
+    .hour-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem;}
+    .hour-row:last-child{border-bottom:none;}
+    .hour-day{color:var(--text-muted);}
+    .hour-time{color:var(--gold);font-weight:600;}
+
+    /* SOCIAL FLOAT */
+    .social-float{position:fixed;right:1.5rem;bottom:6rem;display:flex;flex-direction:column;gap:.7rem;z-index:999;}
+    .sf-btn{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;text-decoration:none;transition:.3s;box-shadow:0 4px 15px rgba(0,0,0,0.4);}
+    .sf-btn:hover{transform:scale(1.15);}
+    .sf-wa{background:#25D366;color:white;}
+    .sf-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;}
+    .sf-tt{background:#000;color:white;border:2px solid #fff;}
+    .sf-label{position:absolute;right:58px;background:var(--charcoal);color:var(--cream);padding:.3rem .8rem;border-radius:4px;font-size:.75rem;white-space:nowrap;opacity:0;transition:.3s;pointer-events:none;}
+    .sf-btn-wrap{position:relative;display:flex;align-items:center;}
+    .sf-btn-wrap:hover .sf-label{opacity:1;}
+
+    /* WHATSAPP BOTTOM */
+    .wa-chat{position:fixed;bottom:1.5rem;right:1.5rem;z-index:998;}
+    .wa-chat-btn{width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:white;box-shadow:0 4px 20px rgba(37,211,102,0.4);cursor:pointer;transition:.3s;}
+    .wa-chat-btn:hover{transform:scale(1.1);}
+
+    /* DASHBOARD */
+    .dashboard{display:none;position:fixed;inset:0;z-index:2000;background:var(--black);overflow-y:auto;}
+    .dash-nav{background:var(--dark);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:65px;position:sticky;top:0;z-index:10;}
+    .dash-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:3px;}
+    .dash-close{background:none;border:1px solid var(--border);color:var(--cream);padding:.4rem .8rem;cursor:pointer;border-radius:2px;font-size:.85rem;transition:.3s;}
+    .dash-close:hover{border-color:var(--gold);color:var(--gold);}
+    .dash-body{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 65px);}
+    .dash-sidebar{background:var(--charcoal);border-right:1px solid var(--border);padding:2rem 0;}
+    .dash-user{padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem;}
+    .dash-avatar{width:50px;height:50px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:var(--black);margin-bottom:.8rem;}
+    .dash-user-name{font-weight:700;font-size:.95rem;}
+    .dash-user-email{font-size:.78rem;color:var(--text-muted);}
+    .dash-menu{list-style:none;}
+    .dash-menu li a{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.5rem;color:var(--text-muted);text-decoration:none;font-size:.9rem;transition:.3s;cursor:pointer;}
+    .dash-menu li a:hover,.dash-menu li a.active{color:var(--cream);background:rgba(201,168,76,0.08);border-right:3px solid var(--gold);}
+    .dash-menu li a i{width:18px;color:var(--gold);font-size:.9rem;}
+    .dash-main{padding:2.5rem;background:var(--black);}
+    .dash-section{display:none;}
+    .dash-section.active{display:block;}
+
+    /* DASHBOARD OVERVIEW */
+    .dash-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:2rem;}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;}
+    .kpi{background:var(--dark);border:1px solid var(--border);padding:1.5rem;}
+    .kpi-label{font-size:.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:.5rem;}
+    .kpi-value{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);}
+    .kpi-change{font-size:.78rem;color:#4CAF50;margin-top:.3rem;}
+    .kpi-change.down{color:#f44;}
+    .orders-table{background:var(--dark);border:1px solid var(--border);overflow:hidden;}
+    .orders-table-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    .orders-table-header h3{font-weight:700;font-size:1rem;}
+    table{width:100%;border-collapse:collapse;}
+    th{background:var(--mid);padding:.8rem 1rem;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:600;}
+    td{padding:.9rem 1rem;border-bottom:1px solid var(--border);font-size:.88rem;}
+    tr:last-child td{border-bottom:none;}
+    .status-badge{padding:.25rem .7rem;border-radius:100px;font-size:.72rem;font-weight:700;letter-spacing:.5px;}
+    .status-pending{background:rgba(201,168,76,0.15);color:var(--gold);}
+    .status-ready{background:rgba(76,175,80,0.15);color:#4CAF50;}
+    .status-processing{background:rgba(33,150,243,0.15);color:#2196F3;}
+    .status-delivered{background:rgba(156,39,176,0.15);color:#9C27B0;}
+
+    /* MESSAGE CENTER */
+    .msg-layout{display:grid;grid-template-columns:280px 1fr;gap:0;height:calc(100vh - 200px);border:1px solid var(--border);overflow:hidden;}
+    .msg-list{background:var(--dark);border-right:1px solid var(--border);overflow-y:auto;}
+    .msg-list-header{padding:1rem 1.2rem;border-bottom:1px solid var(--border);font-weight:700;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;}
+    .msg-list-header .new-badge{background:var(--gold);color:var(--black);font-size:.65rem;padding:.2rem .5rem;border-radius:100px;font-weight:700;}
+    .msg-item{padding:1rem 1.2rem;border-bottom:1px solid var(--border);cursor:pointer;transition:.2s;}
+    .msg-item:hover,.msg-item.active{background:rgba(201,168,76,0.07);}
+    .msg-item.unread .msg-item-name{color:var(--gold);}
+    .msg-item-top{display:flex;justify-content:space-between;margin-bottom:.3rem;}
+    .msg-item-name{font-weight:700;font-size:.88rem;}
+    .msg-item-time{font-size:.72rem;color:var(--text-muted);}
+    .msg-item-preview{font-size:.8rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .msg-chat{display:flex;flex-direction:column;background:var(--black);}
+    .msg-chat-header{padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:1rem;background:var(--dark);}
+    .msg-chat-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--black);}
+    .msg-chat-name{font-weight:700;font-size:.95rem;}
+    .msg-chat-status{font-size:.75rem;color:#4CAF50;}
+    .msg-messages{flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;}
+    .msg-bubble{max-width:70%;padding:.8rem 1rem;border-radius:4px;font-size:.88rem;line-height:1.6;}
+    .msg-bubble.from{background:var(--mid);align-self:flex-start;border-bottom-left-radius:0;}
+    .msg-bubble.to{background:var(--gold);color:var(--black);align-self:flex-end;border-bottom-right-radius:0;}
+    .msg-bubble-time{font-size:.68rem;opacity:.6;margin-top:.3rem;}
+    .msg-input-bar{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;gap:.8rem;background:var(--dark);}
+    .msg-input-bar input{flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--cream);padding:.75rem 1rem;font-size:.88rem;font-family:'DM Sans',sans-serif;border-radius:2px;outline:none;}
+    .msg-input-bar input:focus{border-color:var(--gold);}
+    .msg-send-btn{background:var(--gold);color:var(--black);border:none;padding:.75rem 1.2rem;cursor:pointer;font-size:.9rem;border-radius:2px;transition:.2s;}
+    .msg-send-btn:hover{background:var(--gold-light);}
+
+    /* NEW BOOKING FORM IN DASH */
+    .new-booking-form{background:var(--dark);border:1px solid var(--border);padding:2rem;max-width:700px;}
+
+    /* FOOTER */
+    footer{background:var(--charcoal);border-top:1px solid var(--border);padding:4rem 5% 2rem;}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+    .footer-brand .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);letter-spacing:4px;margin-bottom:1rem;}
+    .footer-brand p{color:var(--text-muted);font-size:.88rem;line-height:1.8;max-width:280px;margin-bottom:1.5rem;}
+    .footer-social{display:flex;gap:.8rem;}
+    .footer-social a{width:40px;height:40px;background:var(--mid);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;transition:.3s;border-radius:2px;}
+    .footer-social a:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+    .footer-col h4{font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem;}
+    .footer-col ul li a{color:var(--text-muted);text-decoration:none;font-size:.88rem;transition:.2s;}
+    .footer-col ul li a:hover{color:var(--gold);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-muted);}
+    .footer-bottom a{color:var(--gold);text-decoration:none;}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:3000;align-items:center;justify-content:center;}
+    .modal-overlay.open{display:flex;}
+    .modal{background:var(--dark);border:1px solid var(--border);padding:2.5rem;max-width:500px;width:90%;position:relative;animation:fadeUp .3s ease;}
+    .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--text-muted);font-size:1.2rem;cursor:pointer;transition:.2s;}
+    .modal-close:hover{color:var(--gold);}
+    .modal h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4);}70%{box-shadow:0 0 0 10px rgba(37,211,102,0);}}
+
+    .wa-chat-btn{animation:pulse 2s infinite;}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+    .hero-right{display:none;}
+    .hero-content{max-width:100%;}
+    .how-grid,.booking-inner,.contact-grid{grid-template-columns:1fr;}
+    .how-visual{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .kpi-grid{grid-template-columns:1fr 1fr;}
+    .dash-body{grid-template-columns:1fr;}
+    .dash-sidebar{display:none;}
+    .msg-layout{grid-template-columns:1fr;}
+    .msg-list{display:none;}
+    }
+    @media(max-width:768px){
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+    .hero h1{font-size:3rem;}
+    .hero-stats{gap:1.5rem;}
+    .services-header{flex-direction:column;}
+    .form-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid .g-item:nth-child(1){grid-row:auto;}
+    .gallery-grid .g-item:nth-child(4){grid-column:auto;}
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column;gap:1rem;text-align:center;}
+    .pricing-grid{grid-template-columns:1fr;}
+    .kpi-grid{grid-template-columns:1fr 1fr;}
+    .dash-main{padding:1.5rem;}
+    table{font-size:.78rem;}
+    th,td{padding:.6rem .7rem;}
+    }
+    @media(max-width:480px){
+    .hero h1{font-size:2.5rem;}
+    .hero-stats{flex-direction:column;gap:1rem;}
+    .btn-primary,.btn-outline{width:100%;text-align:center;}
+    .hero-btns{flex-direction:column;}
+    .gallery-grid{grid-template-columns:1fr;}
+    .gallery-grid .g-item:nth-child(n){grid-column:auto;grid-row:auto;}
+    .kpi-grid{grid-template-columns:1fr;}
+    .social-float{right:1rem;bottom:7rem;}
+    }
+    </style>
+    </head>
+    <body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+    <div class="nav-logo">Vegas<span></span></div>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="openDashboard()">My Dashboard</button>
+    <div class="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+    </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#how" onclick="closeMobile()">How It Works</a>
+    <a href="#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="#gallery" onclick="closeMobile()">Gallery</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="#" onclick="openDashboard();closeMobile()">My Dashboard</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-crown"></i> Ogbomoso's #1 Premium Cleaners</div>
+        <h1>Luxury Care<em>For Your Clothes.</em></h1>
+        <p>Professional dry cleaning, expert ironing & premium shoe restoration. Your garments deserve the finest treatment — delivered to your door.</p>
+        <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo('#booking')">Book Now</button>
+        <button class="btn-outline" onclick="scrollTo('#services')">Our Services</button>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="hero-image-stack">
+        <img class="hero-img-main" src="image/dry2.jpeg" alt="Dry Cleaning">
+        <div class="hero-img-overlay"></div>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat"><span class="stat-num">5K+</span><span class="stat-label">Happy Clients</span></div>
+        <div class="stat"><span class="stat-num">12</span><span class="stat-label">Years Experience</span></div>
+        <div class="stat"><span class="stat-num">99%</span><span class="stat-label">Satisfaction</span></div>
+        <div class="stat"><span class="stat-num">24hr</span><span class="stat-label">Turnaround</span></div>
+    </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker">
+    <div class="ticker-inner" id="tickerInner">
+        <span class="ticker-item"><i class="fas fa-star"></i> Premium Dry Cleaning</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Expert Ironing</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Shoe Restoration</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Free Pickup & Delivery</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> 24-Hour Express Service</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Eco-Friendly Products</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Premium Dry Cleaning</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Expert Ironing</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Shoe Restoration</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Free Pickup & Delivery</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> 24-Hour Express Service</span>
+        <span class="ticker-item"><i class="fas fa-star"></i> Eco-Friendly Products</span>
+    </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+    <div class="services-header">
+        <div>
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Premium <em>Services</em></h2>
+        <p class="section-sub">From delicate silks to heavy overcoats, we handle every fabric with precision and care.</p>
+        </div>
+        <button class="btn-primary" onclick="scrollTo('#booking')">Book a Service</button>
+    </div>
+    <div class="services-grid">
+        <div class="service-card" onclick="scrollTo('#booking')">
+        <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+        <h3>Dry Cleaning</h3>
+        <p>Professional solvent-based cleaning for suits, dresses, coats and delicate garments that require special care.</p>
+        <div class="service-price">From ₦1,500 / item</div>
+        <div class="service-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="service-card" onclick="scrollTo('#booking')">
+        <div class="service-icon"><i class="fas fa-fire"></i></div>
+        <h3>Expert Ironing</h3>
+        <p>Crisp, sharp pressing for shirts, trousers, and formal wear. We restore the perfect shape to your garments.</p>
+        <div class="service-price">From ₦500 / item</div>
+        <div class="service-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="service-card" onclick="scrollTo('#booking')">
+        <div class="service-icon"><i class="fas fa-shoe-prints"></i></div>
+        <h3>Shoe Cleaning</h3>
+        <p>Deep cleaning, restoration, and polishing for all types of shoes — sneakers, leather, suede, and more.</p>
+        <div class="service-price">From ₦2,000 / pair</div>
+        <div class="service-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="service-card" onclick="scrollTo('#booking')">
+        <div class="service-icon"><i class="fas fa-spray-can"></i></div>
+        <h3>Stain Removal</h3>
+        <p>Specialized treatment for stubborn stains — wine, grease, ink and more. We rescue your favorite pieces.</p>
+        <div class="service-price">From ₦800 / item</div>
+        <div class="service-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="service-card" onclick="scrollTo('#booking')">
+        <div class="service-icon"><i class="fas fa-couch"></i></div>
+        <h3>Upholstery & Curtains</h3>
+        <p>Full cleaning service for household fabrics — curtains, blinds, and soft furnishings professionally cleaned.</p>
+        <div class="service-price">From ₦5,000</div>
+        <div class="service-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        <div class="service-card" onclick="scrollTo('#booking')">
+        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+        <h3>Express 24H Service</h3>
+        <p>Need it fast? Our express service guarantees your items cleaned, pressed, and delivered within 24 hours.</p>
+        <div class="service-price">+50% surcharge</div>
+        <div class="service-arr"><i class="fas fa-arrow-right"></i></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
+    <div class="how-grid">
+        <div>
+        <div class="section-tag">Simple Process</div>
+        <h2 class="section-title">How It <em>Works</em></h2>
+        <div class="how-steps">
+            <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+                <h4>Book Online or Call Us</h4>
+                <p>Fill in our simple booking form or call us directly. Choose your service, date and preferred time slot.</p>
+            </div>
+            </div>
+            <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+                <h4>We Pick Up Your Items</h4>
+                <p>Our professional driver collects your garments from your doorstep — free of charge within Ogbomoso.</p>
+            </div>
+            </div>
+            <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+                <h4>Expert Care & Treatment</h4>
+                <p>Our specialists clean, press and restore your items using premium products and proven techniques.</p>
+            </div>
+            </div>
+            <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-text">
+                <h4>Delivered Back to You</h4>
+                <p>Your freshly cleaned garments are returned perfectly packaged — ready to wear or store.</p>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="how-visual">
+        <img class="how-img" src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80" alt="Cleaning Process">
+        <div class="how-badge">
+            <span class="num">100%</span>
+            <span class="lbl">Satisfaction Guaranteed</span>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="booking" id="booking">
+    <div class="booking-inner">
+        <div class="booking-info">
+        <div class="section-tag">Reserve Now</div>
+        <h2>Book Your <em style="font-style:italic;color:var(--gold)">Service</em></h2>
+        <p>Get started in minutes. Fill in the form and our team will confirm your booking within 30 minutes during business hours.</p>
+        <div class="booking-features">
+            <div class="bf"><i class="fas fa-check-circle"></i> Free pickup & delivery in Ogbomoso  </div>
+            <div class="bf"><i class="fas fa-check-circle"></i> 24-hour express option available</div>
+            <div class="bf"><i class="fas fa-check-circle"></i> Secure payment on delivery or transfer</div>
+            <div class="bf"><i class="fas fa-check-circle"></i> Real-time order tracking via WhatsApp</div>
+            <div class="bf"><i class="fas fa-check-circle"></i> 100% satisfaction guarantee</div>
+            <div class="bf"><i class="fas fa-check-circle"></i> All fabric types accepted</div>
+        </div>
+        <br>
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=500&q=80" alt="Service" style="width:100%;height:220px;object-fit:cover;margin-top:1.5rem;border:1px solid var(--border);">
+        </div>
+        <div class="booking-form">
+        <h3 class="form-title">Request a Booking</h3>
+        <p class="form-sub">All fields marked * are required</p>
+        <form onsubmit="submitBooking(event)">
+            <div class="form-grid">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="b-name" placeholder="John Adeyemi" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="b-phone" placeholder="+234 800 000 0000" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="b-email" placeholder="john@email.com">
+            </div>
+            <div class="form-group">
+                <label>Service *</label>
+                <select id="b-service" required>
+                <option value="">Select a service</option>
+                <option>Dry Cleaning</option>
+                <option>Expert Ironing</option>
+                <option>Shoe Cleaning</option>
+                <option>Stain Removal</option>
+                <option>Upholstery & Curtains</option>
+                <option>Express 24H Service</option>
+                <option>Multiple Services</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Pickup Date *</label>
+                <input type="date" id="b-date" required>
+            </div>
+            <div class="form-group">
+                <label>Pickup Time *</label>
+                <select id="b-time" required>
+                <option value="">Select time</option>
+                <option>8:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 12:00 PM</option>
+                <option>12:00 PM – 2:00 PM</option>
+                <option>2:00 PM – 4:00 PM</option>
+                <option>4:00 PM – 6:00 PM</option>
+                </select>
+            </div>
+            <div class="form-group full">
+                <label>Pickup Address *</label>
+                <input type="text" id="b-address" placeholder="COLLEGE, Under G, Ogbomoso" required>
+            </div>
+            <div class="form-group full">
+                <label>Special Instructions</label>
+                <textarea id="b-notes" placeholder="Any specific requirements, stains to treat, or fabric care notes..."></textarea>
+            </div>
+            </div>
+            <button type="submit" class="form-submit">Confirm Booking <i class="fas fa-arrow-right"></i></button>
+            <div class="success-msg" id="successMsg">
+            <i class="fas fa-check-circle" style="margin-right:.5rem;"></i>
+            Booking confirmed! We'll WhatsApp you within 30 mins.
+            </div>
+        </form>
+        </div>
+    </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+    <div style="text-align:center;margin-bottom:1rem;">
+        <div class="section-tag" style="justify-content:center;">Our Work</div>
+        <h2 class="section-title">Transformations <em>We're Proud Of</em></h2>
+    </div>
+    <div class="gallery-grid">
+        <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1489274495757-95c7c837b101?w=600&q=80" alt="Suits">
+        <div class="g-overlay"><span>Luxury Suit Care</span></div>
+        </div>
+        <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=80" alt="Shoes">
+        <div class="g-overlay"><span>Shoe Restoration</span></div>
+        </div>
+        <div class="g-item">
+        <img src="image/dry.jpeg" alt="Shirts">
+        <div class="g-overlay"><span>Shirt Ironing</span></div>
+        </div>
+        <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1551801691-f0bce83d4f68?w=700&q=80" alt="Dresses">
+        <div class="g-overlay"><span>Dress & Evening Wear</span></div>
+        </div>
+        <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&q=80" alt="Delivery">
+        <div class="g-overlay"><span>Free Delivery</span></div>
+        </div>
+    </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+    <div style="text-align:center;margin-bottom:1rem;">
+        <div class="section-tag" style="justify-content:center;">Reviews</div>
+        <h2 class="section-title">What Our <em>Clients Say</em></h2>
+    </div>
+    <div class="test-grid">
+        <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">Vegas Cleaners transformed my wedding suit. It was badly stained and they returned it looking brand new. Absolutely professional service!</p>
+        <div class="test-author">
+            <div class="test-avatar">AO</div>
+            <div><div class="test-name">Adebayo Ogunleye</div><div class="test-role">Business Executive, VI</div></div>
+        </div>
+        </div>
+        <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">The shoe cleaning service is outstanding. My white Air Forces look like I just bought them! Free delivery makes it even better.</p>
+        <div class="test-author">
+            <div class="test-avatar">CM</div>
+            <div><div class="test-name">Chidinma Musa</div><div class="test-role">Fashion Designer, Lekki</div></div>
+        </div>
+        </div>
+        <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">I use Vegas for all my corporate shirts weekly. The express service is reliable — always on time, always perfect. Highly recommended!</p>
+        <div class="test-author">
+            <div class="test-avatar">EI</div>
+            <div><div class="test-name">Emeka Ihejirika</div><div class="test-role">Bank Manager, Ikoyi</div></div>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+    <div style="text-align:center;margin-bottom:1rem;">
+        <div class="section-tag" style="justify-content:center;">Transparent Pricing</div>
+        <h2 class="section-title">Simple, Fair <em>Prices</em></h2>
+    </div>
+    <div class="pricing-grid">
+        <div class="price-card">
+        <div class="price-icon"><i class="fas fa-tshirt"></i></div>
+        <div class="price-name">Basic Clean</div>
+        <div class="price-amount"><sup>₦</sup>1,500</div>
+        <div class="price-sub">Per item · Standard turnaround</div>
+        <ul class="price-features">
+            <li class="price-feature"><i class="fas fa-check"></i> Dry cleaning (1 item)</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Standard 3-day turnaround</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Free pickup & delivery</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Basic stain treatment</li>
+        </ul>
+        <button class="price-btn" onclick="scrollTo('#booking')">Book Now</button>
+        </div>
+        <div class="price-card featured">
+        <span class="price-badge">Most Popular</span>
+        <div class="price-icon"><i class="fas fa-crown"></i></div>
+        <div class="price-name">Premium Bundle</div>
+        <div class="price-amount"><sup>₦</sup>8,000</div>
+        <div class="price-sub">5 items · Priority service</div>
+        <ul class="price-features">
+            <li class="price-feature"><i class="fas fa-check"></i> Up to 5 dry-cleaned items</li>
+            <li class="price-feature"><i class="fas fa-check"></i> 24-hour express turnaround</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Free pickup & delivery</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Advanced stain removal</li>
+            <li class="price-feature"><i class="fas fa-check"></i> WhatsApp tracking updates</li>
+        </ul>
+        <button class="price-btn" onclick="scrollTo('#booking')">Book Now</button>
+        </div>
+        <div class="price-card">
+        <div class="price-icon"><i class="fas fa-building"></i></div>
+        <div class="price-name">Corporate Plan</div>
+        <div class="price-amount"><sup>₦</sup>25k</div>
+        <div class="price-sub">Monthly · Unlimited items</div>
+        <ul class="price-features">
+            <li class="price-feature"><i class="fas fa-check"></i> Unlimited items per month</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Dedicated account manager</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Priority same-day service</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Monthly invoice billing</li>
+            <li class="price-feature"><i class="fas fa-check"></i> Employee wardrobe care</li>
+        </ul>
+        <button class="price-btn" onclick="openContactModal()">Get Quote</button>
+        </div>
+    </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+    <div class="contact-grid">
+        <div class="contact-info">
+        <div class="section-tag">Find Us</div>
+        <h2>Get In <em style="font-style:italic;color:var(--gold)">Touch</em></h2>
+        <p>We're always happy to hear from you. Visit us, call, or send a message and our team will respond promptly.</p>
+        <div class="info-blocks">
+            <div class="info-block">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+                <h4>Our Location</h4>
+                <p>Nurudeen, Under G,<br>Ogbomoso, Nigeria</p>
+            </div>
+            </div>
+            <div class="info-block">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+                <h4>Phone</h4>
+                <p>+234 9067450257<br>+234 7071089399</p>
+            </div>
+            </div>
+            <div class="info-block">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+                <h4>Email</h4>
+                <p>samuelolayemi46@gmail.com <br>samuelolayemi46@gmail.com </p>
+            </div>
+            </div>
+            <div class="info-block">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+                <h4>Working Hours</h4>
+                <div class="hours-grid">
+                <div class="hour-row"><span class="hour-day">Mon – Fri</span><span class="hour-time">7AM – 8PM</span></div>
+                <div class="hour-row"><span class="hour-day">Saturday</span><span class="hour-time">8AM – 6PM</span></div>
+                <div class="hour-row"><span class="hour-day">Sunday</span><span class="hour-time">10AM – 4PM</span></div>
+                <div class="hour-row"><span class="hour-day">Public Holidays</span><span class="hour-time">10AM – 2PM</span></div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div>
+        <div class="contact-map">
+            <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <p style="font-weight:700;font-size:1rem;color:var(--cream);margin-bottom:.3rem;">Vegas Cleaners Lagos</p>
+            <p style="font-size:.85rem;">Nurudeen Street, Under G</p>
+            <br>
+            <a href="https://maps.google.com/?q=nurudeen under g+Ogbomoso" target="_blank" style="color:var(--gold);font-size:.85rem;font-weight:600;">
+                <i class="fas fa-external-link-alt"></i> Open in Google Maps
+            </a>
+            </div>
+        </div>
+        <br>
+        <!-- QUICK CONTACT FORM -->
+        <div class="booking-form" style="margin-top:1.5rem;">
+            <h3 class="form-title">Send Us a Message</h3>
+            <p class="form-sub">We respond within 2 business hours</p>
+            <form onsubmit="submitMessage(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                <label>Name *</label>
+                <input type="text" id="m-name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                <label>Phone *</label>
+                <input type="tel" id="m-phone" placeholder="+234..." required>
+                </div>
+                <div class="form-group full">
+                <label>Message *</label>
+                <textarea id="m-msg" placeholder="How can we help you today?" required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="form-submit">Send Message <i class="fas fa-paper-plane"></i></button>
+            <div class="success-msg" id="msgSuccess">Message sent! We'll get back to you shortly.</div>
+            </form>
+        </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+        <div class="footer-logo">Vegas.</div>
+        <p>Premium dry cleaning, ironing, and shoe care services in Ogbomoso. Your clothes, our craft.</p>
+        <div class="footer-social">
+            <a href="https://wa.me/2349067450257" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://instagram.com/_vez10_" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@_vez10_" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/@SamorahVez" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </div>
+        </div>
+        <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+            <li><a href="#services">Dry Cleaning</a></li>
+            <li><a href="#services">Ironing</a></li>
+            <li><a href="#services">Shoe Cleaning</a></li>
+            <li><a href="#services">Stain Removal</a></li>
+            <li><a href="#services">Express Service</a></li>
+        </ul>
+        </div>
+        <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        </div>
+        <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+            <li><a href="tel:+2349120188318">+234 9120188318</a></li>
+            <li><a href="mailto:samuelolayemi46@gmail.com">samuelolayemi46@gmail.com</a></li>
+            <li><a href="#">Nurudeen, Under G</a></li>
+            <li><a href="#">Ogbomoso, Nigeria</a></li>
+        </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2025 Vegas Cleaners. All rights reserved.</span>
+        <span>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Lagos</span>
+        <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></span>
+    </div>
+    </footer>
+
+    <!-- SOCIAL FLOAT -->
+    <div class="social-float">
+    <div class="sf-btn-wrap">
+        <span class="sf-label">WhatsApp</span>
+        <a class="sf-btn sf-wa" href="https://wa.me/2347071089399?text=Hello!" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <div class="sf-btn-wrap">
+        <span class="sf-label">Instagram</span>
+        <a class="sf-btn sf-ig" href="https://instagram.com/_vez10_" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+    <div class="sf-btn-wrap">
+        <span class="sf-label">TikTok</span>
+        <a class="sf-btn sf-tt" href="https://www.tiktok.com/@_vez_10?_r=1&_d=ee98078iicj8jh&sec_uid=MS4wLjABAAAAqdKix7FDGbVjVSh3u4WjQbh7T2Ku1T16Lb39pUY1xccWHP3M952JeL3xc5-hU3-g&share_author_id=7310613545829188613&sharer_language=en&source=h5_m&u_code=ebdfjifj9ea5d8&timestamp=1776769310&user_id=7310613545829188613&sec_user_id=MS4wLjABAAAAqdKix7FDGbVjVSh3u4WjQbh7T2Ku1T16Lb39pUY1xccWHP3M952JeL3xc5-hU3-g&item_author_type=1&utm_source=whatsapp&utm_campaign=client_share&utm_medium=android&share_iid=7584708828353922823&share_link_id=03c021aa-ae36-4206-9a2e-8940c15ffb62&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb4907&social_share_type=5&enable_checksum=1" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+    </div>
+    <div class="wa-chat">
+    <a class="wa-chat-btn" href="https://wa.me/2349067450257?text=Hello!" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <!-- CONTACT MODAL -->
+    <div class="modal-overlay" id="contactModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal('contactModal')"><i class="fas fa-times"></i></button>
+        <h3>Corporate Enquiry</h3>
+        <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.5rem;">Tell us about your business needs and we'll create a custom quote.</p>
+        <form onsubmit="submitCorporate(event)">
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div class="form-group"><label>Company Name *</label><input type="text" placeholder="Acme Corp Ltd" required></div>
+            <div class="form-group"><label>Contact Person *</label><input type="text" placeholder="Your name" required></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" placeholder="+234..." required></div>
+            <div class="form-group"><label>No. of Employees</label><select><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+            <div class="form-group"><label>Notes</label><textarea placeholder="Any specific requirements..."></textarea></div>
+            <button type="submit" class="form-submit">Submit Enquiry</button>
+            <div class="success-msg" id="corpSuccess">Enquiry received! Our team will call you within the hour.</div>
+        </div>
+        </form>
+    </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="dashboard">
+    <div class="dash-nav">
+        <div class="dash-logo">Vegas Dashboard</div>
+        <div style="display:flex;gap:1rem;align-items:center;">
+        <span style="font-size:.85rem;color:var(--text-muted);">Welcome, Customer</span>
+        <button class="dash-close" onclick="closeDashboard()"><i class="fas fa-times"></i> Close</button>
+        </div>
+    </div>
+    <div class="dash-body">
+        <aside class="dash-sidebar">
+        <div class="dash-user">
+            <div class="dash-avatar">VC</div>
+            <div class="dash-user-name">Vegas Customer</div>
+            <div class="dash-user-email">samuelolayemi46@gmail.com</div>
+        </div>
+        <ul class="dash-menu">
+            <li><a href="#" class="active" onclick="showDash('overview',this)"><i class="fas fa-chart-bar"></i> Overview</a></li>
+            <li><a href="#" onclick="showDash('orders',this)"><i class="fas fa-box"></i> My Orders</a></li>
+            <li><a href="#" onclick="showDash('newbooking',this)"><i class="fas fa-plus-circle"></i> New Booking</a></li>
+            <li><a href="#" onclick="showDash('messages',this)"><i class="fas fa-comments"></i> Messages <span style="background:var(--gold);color:var(--black);font-size:.65rem;padding:.15rem .4rem;border-radius:100px;margin-left:.3rem;">3</span></a></li>
+            <li><a href="#" onclick="showDash('profile',this)"><i class="fas fa-user"></i> Profile</a></li>
+        </ul>
+        </aside>
+        <main class="dash-main">
+        <!-- OVERVIEW -->
+        <div class="dash-section active" id="dash-overview">
+            <h2 class="dash-title">Welcome Back 👋</h2>
+            <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Total Orders</div><div class="kpi-value">24</div><div class="kpi-change">↑ 4 this month</div></div>
+            <div class="kpi"><div class="kpi-label">Pending</div><div class="kpi-value">2</div><div class="kpi-change">In progress</div></div>
+            <div class="kpi"><div class="kpi-label">Total Spent</div><div class="kpi-value">₦184K</div><div class="kpi-change">↑ 12% vs last month</div></div>
+            <div class="kpi"><div class="kpi-label">Loyalty Points</div><div class="kpi-value">840</div><div class="kpi-change">Worth ₦8,400</div></div>
+            </div>
+            <div class="orders-table">
+            <div class="orders-table-header"><h3>Recent Orders</h3><button class="nav-cta" onclick="showDash('newbooking',null)" style="font-size:.8rem;padding:.4rem .9rem;">+ New Order</button></div>
+            <table>
+                <thead><tr><th>Order ID</th><th>Service</th><th>Items</th><th>Date</th><th>Status</th><th>Amount</th></tr></thead>
+                <tbody id="ordersBody"></tbody>
+            </table>
+            </div>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="dash-section" id="dash-orders">
+            <h2 class="dash-title">All Orders</h2>
+            <div class="orders-table">
+            <div class="orders-table-header"><h3>Order History</h3></div>
+            <table>
+                <thead><tr><th>Order ID</th><th>Service</th><th>Items</th><th>Pickup Date</th><th>Status</th><th>Amount</th></tr></thead>
+                <tbody id="allOrdersBody"></tbody>
+            </table>
+            </div>
+        </div>
+
+        <!-- NEW BOOKING -->
+        <div class="dash-section" id="dash-newbooking">
+            <h2 class="dash-title">New Booking</h2>
+            <div class="new-booking-form">
+            <h3 class="form-title">Book a Service</h3>
+            <p class="form-sub">We'll confirm and send you a pickup time via WhatsApp</p>
+            <form onsubmit="submitDashBooking(event)">
+                <div class="form-grid">
+                <div class="form-group">
+                    <label>Service *</label>
+                    <select required>
+                    <option value="">Select service</option>
+                    <option>Dry Cleaning</option>
+                    <option>Expert Ironing</option>
+                    <option>Shoe Cleaning</option>
+                    <option>Stain Removal</option>
+                    <option>Express 24H Service</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Number of Items *</label>
+                    <input type="number" min="1" max="50" placeholder="e.g. 5" required>
+                </div>
+                <div class="form-group">
+                    <label>Pickup Date *</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Pickup Time *</label>
+                    <select required>
+                    <option value="">Select time</option>
+                    <option>8:00 AM – 10:00 AM</option>
+                    <option>10:00 AM – 12:00 PM</option>
+                    <option>2:00 PM – 4:00 PM</option>
+                    <option>4:00 PM – 6:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Delivery Address *</label>
+                    <input type="text" placeholder="Your address in Lagos & Ogbomoso" required>
+                </div>
+                <div class="form-group full">
+                    <label>Special Notes</label>
+                    <textarea placeholder="Any specific instructions or fabric notes..."></textarea>
+                </div>
+                </div>
+                <button type="submit" class="form-submit">Place Order <i class="fas fa-arrow-right"></i></button>
+                <div class="success-msg" id="dashBookSuccess">Order placed! Check Messages for confirmation.</div>
+            </form>
+            </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="dash-section" id="dash-messages">
+            <h2 class="dash-title">Messages</h2>
+            <div class="msg-layout">
+            <div class="msg-list">
+                <div class="msg-list-header">Conversations <span class="new-badge">3 New</span></div>
+                <div class="msg-item active unread" onclick="loadChat('vegas')">
+                <div class="msg-item-top"><span class="msg-item-name">Vegas Support</span><span class="msg-item-time">Now</span></div>
+                <div class="msg-item-preview">Your order #VG-2024 is ready for...</div>
+                </div>
+                <div class="msg-item unread" onclick="loadChat('delivery')">
+                <div class="msg-item-top"><span class="msg-item-name">Delivery Team</span><span class="msg-item-time">2h ago</span></div>
+                <div class="msg-item-preview">Driver is on the way to your...</div>
+                </div>
+                <div class="msg-item" onclick="loadChat('billing')">
+                <div class="msg-item-top"><span class="msg-item-name">Billing</span><span class="msg-item-time">Yesterday</span></div>
+                <div class="msg-item-preview">Your invoice for ₦8,500 is ready</div>
+                </div>
+            </div>
+            <div class="msg-chat">
+                <div class="msg-chat-header">
+                <div class="msg-chat-avatar" id="chatAvatar">VS</div>
+                <div>
+                    <div class="msg-chat-name" id="chatName">Vegas Support</div>
+                    <div class="msg-chat-status">● Online</div>
+                </div>
+                </div>
+                <div class="msg-messages" id="chatMessages">
+                <div class="msg-bubble from">Hello! Welcome to Vegas Cleaners. How can we assist you today?<div class="msg-bubble-time">9:00 AM</div></div>
+                <div class="msg-bubble to">Hi! I'd like to check the status of my order #VG-2024.<div class="msg-bubble-time">9:05 AM</div></div>
+                <div class="msg-bubble from">Your order #VG-2024 (3 shirts + 1 suit) is ready and will be delivered today between 3–5 PM. 🎉<div class="msg-bubble-time">9:07 AM</div></div>
+                <div class="msg-bubble to">That's great news! Thank you 😊<div class="msg-bubble-time">9:08 AM</div></div>
+                <div class="msg-bubble from">You're welcome! Is there anything else we can help you with?<div class="msg-bubble-time">9:09 AM</div></div>
+                </div>
+                <div class="msg-input-bar">
+                <input type="text" id="msgInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMsg()">
+                <button class="msg-send-btn" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="dash-section" id="dash-profile">
+            <h2 class="dash-title">My Profile</h2>
+            <div class="new-booking-form">
+            <h3 class="form-title">Account Details</h3>
+            <p class="form-sub">Update your personal information</p>
+            <div class="form-grid">
+                <div class="form-group"><label>Full Name</label><input type="text" value="Vegas Customer"></div>
+                <div class="form-group"><label>Phone</label><input type="tel" value="+234 9120188318"></div>
+                <div class="form-group"><label>Email</label><input type="email" value="samuelolayemi46@gmail.com"></div>
+                <div class="form-group"><label>Preferred Pickup Area</label><input type="text" value=" COLLEGE G, Ogbomoso"></div>
+                <div class="form-group full"><label>Default Address</label><input type="text" value="Nurudeen, Under G, Ogbomoso"></div>
+            </div>
+            <button class="form-submit" style="margin-top:1rem;" onclick="alert('Profile updated successfully!')">Save Changes</button>
+            </div>
+            <br>
+            <div class="new-booking-form">
+            <h3 class="form-title">Loyalty Programme</h3>
+            <p class="form-sub">Earn points on every order</p>
+            <div class="kpi-grid" style="grid-template-columns:1fr 1fr 1fr;">
+                <div class="kpi"><div class="kpi-label">Points Balance</div><div class="kpi-value">840</div></div>
+                <div class="kpi"><div class="kpi-label">Points Value</div><div class="kpi-value">₦8,400</div></div>
+                <div class="kpi"><div class="kpi-label">Member Since</div><div class="kpi-value" style="font-size:1.2rem;">Jan 2025</div></div>
+            </div>
+            </div>
+        </div>
+        </main>
+    </div>
+    </div>
+
+    <script>
+    // =====================
+    // DATA
+    // =====================
+    const orders = [
+    {id:'VG-2041',service:'Dry Cleaning',items:3,date:'Jan 20, 2026',status:'delivered',amount:'₦4,500'},
+    {id:'VG-2039',service:'Expert Ironing',items:5,date:'Jan 17, 2026',status:'delivered',amount:'₦2,500'},
+    {id:'VG-2036',service:'Shoe Cleaning',items:2,date:'Jan 15, 2026',status:'ready',amount:'₦4,000'},
+    {id:'VG-2034',service:'Express Service',items:4,date:'Jan 14, 2026',status:'processing',amount:'₦9,000'},
+    {id:'VG-2028',service:'Stain Removal',items:1,date:'Jan 10, 2026',status:'delivered',amount:'₦1,500'},
+    {id:'VG-2025',service:'Dry Cleaning',items:6,date:'Jan 8, 2026',status:'pending',amount:'₦9,000'},
+    ];
+
+    function statusBadge(s){
+    const m={delivered:'status-delivered',ready:'status-ready',processing:'status-processing',pending:'status-pending'};
+    const l={delivered:'Delivered',ready:'Ready',processing:'Processing',pending:'Pending'};
+    return `<span class="status-badge ${m[s]}">${l[s]}</span>`;
+    }
+
+    function renderOrders(tbody,data){
+    if(!tbody)return;
+    tbody.innerHTML=data.map(o=>`
+        <tr>
+        <td style="color:var(--gold);font-weight:700;">${o.id}</td>
+        <td>${o.service}</td>
+        <td>${o.items}</td>
+        <td>${o.date}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td style="color:var(--gold);font-weight:700;">${o.amount}</td>
+        </tr>
+    `).join('');
+    }
+
+    // =====================
+    // NAV
+    // =====================
+    window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+    });
+
+    function scrollTo(sel){
+    document.querySelector(sel).scrollIntoView({behavior:'smooth'});
+    }
+
+    function toggleMobile(){
+    document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMobile(){
+    document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    // =====================
+    // FORMS
+    // =====================
+    function submitBooking(e){
+    e.preventDefault();
+    const btn=e.target.querySelector('.form-submit');
+    btn.textContent='Processing...';
+    setTimeout(()=>{
+        btn.textContent='Confirmed! ✓';
+        document.getElementById('successMsg').style.display='block';
+        e.target.reset();
+        setTimeout(()=>{btn.textContent='Confirm Booking ›';},3000);
+    },1500);
+    }
+
+    function submitMessage(e){
+    e.preventDefault();
+    const btn=e.target.querySelector('.form-submit');
+    btn.textContent='Sending...';
+    setTimeout(()=>{
+        document.getElementById('msgSuccess').style.display='block';
+        e.target.reset();
+        btn.textContent='Send Message ›';
+    },1200);
+    }
+
+    function submitCorporate(e){
+    e.preventDefault();
+    document.getElementById('corpSuccess').style.display='block';
+    setTimeout(()=>closeModal('contactModal'),3000);
+    }
+
+    function submitDashBooking(e){
+    e.preventDefault();
+    const btn=e.target.querySelector('.form-submit');
+    btn.textContent='Placing Order...';
+    setTimeout(()=>{
+        document.getElementById('dashBookSuccess').style.display='block';
+        btn.textContent='Order Placed ✓';
+        e.target.reset();
+        const newOrder={id:'VG-2042',service:'New Order',items:1,date:'Jan 21, 2025',status:'pending',amount:'₦0'};
+        orders.unshift(newOrder);
+        renderOrders(document.getElementById('ordersBody'),orders.slice(0,5));
+        renderOrders(document.getElementById('allOrdersBody'),orders);
+    },1500);
+    }
+
+    // =====================
+    // MODAL
+    // =====================
+    function openContactModal(){
+    document.getElementById('contactModal').classList.add('open');
+    }
+    function closeModal(id){
+    document.getElementById(id).classList.remove('open');
+    }
+    document.getElementById('contactModal').addEventListener('click',function(e){
+    if(e.target===this)closeModal('contactModal');
+    });
+
+    // =====================
+    // DASHBOARD
+    // =====================
+    function openDashboard(){
+    document.getElementById('dashboard').style.display='block';
+    document.body.style.overflow='hidden';
+    renderOrders(document.getElementById('ordersBody'),orders.slice(0,5));
+    renderOrders(document.getElementById('allOrdersBody'),orders);
+    }
+    function closeDashboard(){
+    document.getElementById('dashboard').style.display='none';
+    document.body.style.overflow='';
+    }
+
+    function showDash(section,el){
+    document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.dash-menu a').forEach(a=>a.classList.remove('active'));
+    document.getElementById('dash-'+section).classList.add('active');
+    if(el)el.classList.add('active');
+    }
+
+    // =====================
+    // MESSAGING
+    // =====================
+    const chatData = {
+    vegas:{name:'Vegas Support',initials:'VS',msgs:[
+        {from:true,text:'Hello! Welcome to Vegas Cleaners. How can we assist you today?',time:'9:00 AM'},
+        {from:false,text:"Hi! I'd like to check the status of my order #VG-2024.",time:'9:05 AM'},
+        {from:true,text:'Your order #VG-2024 (3 shirts + 1 suit) is ready and will be delivered today between 3–5 PM. 🎉',time:'9:07 AM'},
+        {from:false,text:'That\'s great news! Thank you 😊',time:'9:08 AM'},
+        {from:true,text:'You\'re welcome! Is there anything else we can help you with?',time:'9:09 AM'},
+    ]},
+    delivery:{name:'Delivery Team',initials:'DT',msgs:[
+        {from:true,text:'Driver is on the way to your address. ETA: 15 minutes.',time:'11:30 AM'},
+        {from:false,text:'Great! I\'ll be home.',time:'11:32 AM'},
+    ]},
+    billing:{name:'Billing',initials:'BL',msgs:[
+        {from:true,text:'Your invoice for ₦8,500 is ready. Payment can be made via bank transfer.',time:'Yesterday'},
+        {from:true,text:'GTB: 0123456789 | Vegas Cleaners Ltd.',time:'Yesterday'},
+    ]},
+    };
+
+    let currentChat = 'vegas';
+
+    function loadChat(type){
+    currentChat=type;
+    const data=chatData[type];
+    document.getElementById('chatName').textContent=data.name;
+    document.getElementById('chatAvatar').textContent=data.initials;
+    const cont=document.getElementById('chatMessages');
+    cont.innerHTML=data.msgs.map(m=>`
+        <div class="msg-bubble ${m.from?'from':'to'}">${m.text}<div class="msg-bubble-time">${m.time}</div></div>
+    `).join('');
+    cont.scrollTop=cont.scrollHeight;
+    document.querySelectorAll('.msg-item').forEach((el,i)=>{
+        el.classList.remove('active');
+        if(i===['vegas','delivery','billing'].indexOf(type))el.classList.add('active');
+    });
+    }
+
+    function sendMsg(){
+    const input=document.getElementById('msgInput');
+    const text=input.value.trim();
+    if(!text)return;
+    const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    chatData[currentChat].msgs.push({from:false,text,time:now});
+    const cont=document.getElementById('chatMessages');
+    const bubble=document.createElement('div');
+    bubble.className='msg-bubble to';
+    bubble.innerHTML=`${text}<div class="msg-bubble-time">${now}</div>`;
+    cont.appendChild(bubble);
+    cont.scrollTop=cont.scrollHeight;
+    input.value='';
+    // Auto-reply
+    setTimeout(()=>{
+        const replies=['Thanks for your message! Our team will get back to you shortly.','Noted! We\'ll update you soon.','Thank you! Our agent is reviewing your request.'];
+        const reply=replies[Math.floor(Math.random()*replies.length)];
+        const replyTime=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+        chatData[currentChat].msgs.push({from:true,text:reply,time:replyTime});
+        const rb=document.createElement('div');
+        rb.className='msg-bubble from';
+        rb.innerHTML=`${reply}<div class="msg-bubble-time">${replyTime}</div>`;
+        cont.appendChild(rb);
+        cont.scrollTop=cont.scrollHeight;
+    },1000);
+    }
+
+    // Set min date for booking
+    const today=new Date().toISOString().split('T')[0];
+    document.querySelectorAll('input[type=date]').forEach(i=>i.min=today);
+
+    // Init orders on load
+    window.addEventListener('load',()=>{
+    renderOrders(document.getElementById('ordersBody'),orders.slice(0,5));
+    renderOrders(document.getElementById('allOrdersBody'),orders);
+    });
+    </script>
+    </body>
+    </html>
